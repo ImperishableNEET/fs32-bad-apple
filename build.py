@@ -178,7 +178,8 @@ def main():
             stream.extend(zlib.compress(gray_palette + frame.tobytes(), level=4))
         elif args.showcase:
             indexed = Image.fromarray(frame).quantize(colors=256)
-            stream.extend(zlib.compress(bytes(indexed.getpalette()) + indexed.tobytes(), level=4))
+            frame_palette = bytes(indexed.getpalette()).ljust(768, b'\0')
+            stream.extend(zlib.compress(frame_palette + indexed.tobytes(), level=4))
         elif args.color:
             indices = np.asarray(Image.fromarray(frame).quantize(palette=palette, dither=Image.Dither.NONE)).ravel()
             indices = np.where(indices < 16, indices, 0)

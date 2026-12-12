@@ -59,7 +59,9 @@ Each mode is available as an offline HTML player and as an FC32 cartridge. The c
 
 ### Color showcase · Grand Prismatic Spring
 
-![Grand Prismatic Spring in the FS32 color showcase. Steam drifts across orange mineral terraces, with the playback controls below.](screenshots/grand-prismatic-showcase-playback.png)
+[![Muted preview of Grand Prismatic Spring captured from FS32 playback](screenshots/grand-prismatic-showcase-preview.gif)](https://imperishableneet.github.io/field-station-32/color-showcase/showcase.mp4)
+
+[Watch the full MP4 with stereo audio](https://imperishableneet.github.io/field-station-32/color-showcase/showcase.mp4) · [Play online in FS32](https://imperishableneet.github.io/field-station-32/color-showcase/)
 
 The 26-second Yellowstone clip runs at 30 fps on a 320 × 200 indexed image with up to 256 colors per frame. The browser decompresses each frame and sends its palette and pixels to the FS32 scanout. Two signed 8-bit PCM channels carry the 44.1 kHz stereo field audio.
 

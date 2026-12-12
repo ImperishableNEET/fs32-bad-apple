@@ -14,6 +14,18 @@ python build.py --guest --calibration --out "FS32 Calibration"
 python test_player.py "FS32 Calibration.html"
 ```
 
+![The opening apple shot playing on Field Station 32, with the playback controls visible](screenshots/bad-apple-guest-playback.png)
+
+*The opening apple shot on the FS32 guest CPU. Shadow animation by Anira.*
+
+## Reference input checksum
+
+The guest CPU benchmark used a 480 × 360, 30 fps MP4 of the `sm8628149` shadow animation with audio. The exact input was 22,099,168 bytes.
+
+SHA-256 `faf50034a3f0a9bf5f4180e720ecf6aea6b21f0b64972b0104898662dec7442d`
+
+The checksum identifies those exact MP4 bytes. A remux or re-encode can have a different checksum, and the player accepts other local copies. On Windows, compare your file with `Get-FileHash -Algorithm SHA256 -LiteralPath 'Bad Apple.mp4'`.
+
 ## Cartridge format
 
 Guest mode plays video at 30 fps. Each frame packet stores changed horizontal runs as little-endian 32-bit words holding x, y, width minus one, and ink. Browser code copies each packet verbatim to RAM. The guest CPU unpacks it and writes the existing span registers. The display expands the resident 320 × 200 indexed sheet to 320 × 240. A single signed 8-bit mono PCM voice at 16 kHz paces video playback. The credit frame stays on screen until replay.

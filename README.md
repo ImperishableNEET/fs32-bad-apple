@@ -57,7 +57,13 @@ Each mode is available as an offline HTML player and as an FC32 cartridge. The c
 | Full indexed stereo | [Player](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-Showcase.html) | [Cart](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-Showcase.fc32) |
 | Grand Prismatic Spring, Yellowstone | [Player](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Grand-Prismatic-Spring.html) | [Cart](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Grand-Prismatic-Spring.fc32) |
 
-The Yellowstone cartridge uses public-domain footage and field audio by Neal Herbert of the National Park Service. It plays at 30 fps through the full indexed stereo mode. [Original NPS footage and usage information](https://www.nps.gov/media/video/view.htm?id=7E5FFF00-155D-451F-676262A83E6E19C7)
+### Color showcase · Grand Prismatic Spring
+
+![Grand Prismatic Spring in the FS32 color showcase. Steam drifts across orange mineral terraces, with the playback controls below.](screenshots/grand-prismatic-showcase-playback.png)
+
+The 26-second Yellowstone clip runs at 30 fps on a 320 × 200 indexed image with up to 256 colors per frame. The browser decompresses each frame and sends its palette and pixels to the FS32 scanout. Two signed 8-bit PCM channels carry the 44.1 kHz stereo field audio.
+
+Public-domain footage and field audio by Neal Herbert, National Park Service. [Original NPS footage and usage information](https://www.nps.gov/media/video/view.htm?id=7E5FFF00-155D-451F-676262A83E6E19C7)
 
 ## Original work
 

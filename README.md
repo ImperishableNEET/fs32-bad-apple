@@ -22,6 +22,22 @@ The guest budget is 100,000 instructions per 60 Hz vertical blank. The full Bad 
 
 Omit `--guest` to use the browser decoder. Its `--compact` mode stores 160 × 100 one-bit frames at 12 fps. `--color` stores 80 × 50 frames with a 16-color palette. Both use signed 8 kHz mono PCM. Use `--title` and repeated `--credit` options for custom imports.
 
+`--showcase` uses the full 320 × 200 indexed sheet, a palette of up to 256 colors per picture, and two signed 8-bit PCM channels at 44.1 kHz. It runs at 25 fps by default. Use `--fps` to match the source cadence and `--grayscale` to retain all 256 levels in a monochrome film. The host inflates the packed frames and hands the indices and palette to the FS32 scanout device. The guest CPU benchmark uses `--guest`.
+
+## Calibration downloads
+
+Each mode is available as an offline HTML player and as an FC32 cartridge. The compact tests are silent. The indexed stereo test alternates tones between the left and right channels.
+
+| Mode | Offline HTML | FC32 |
+| --- | --- | --- |
+| Guest CPU, 1-bit | [Player](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration.html) | [Cart](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration.fc32) |
+| Compact 1-bit | [Player](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-1bit.html) | [Cart](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-1bit.fc32) |
+| Compact 16-color | [Player](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-16color.html) | [Cart](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-16color.fc32) |
+| Full indexed stereo | [Player](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-Showcase.html) | [Cart](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Calibration-Showcase.fc32) |
+| Grand Prismatic Spring, Yellowstone | [Player](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Grand-Prismatic-Spring.html) | [Cart](https://github.com/ImperishableNEET/fs32-bad-apple/releases/download/v0.1.0/FS32-Grand-Prismatic-Spring.fc32) |
+
+The Yellowstone cartridge uses public-domain footage and field audio by Neal Herbert of the National Park Service. It plays at 30 fps through the full indexed stereo mode. [Original NPS footage and usage information](https://www.nps.gov/media/video/view.htm?id=7E5FFF00-155D-451F-676262A83E6E19C7)
+
 ## Original work
 
 Bad Apple!! was composed by ZUN. Alstroemeria Records' vocal arrangement features Masayoshi Minoshima (arrangement), Haruka (lyrics) and nomico (vocals). Anira (あにら) created the shadow animation. See the [label's recording](https://www.youtube.com/watch?v=i41KoE0iMYU), [label credits](https://alst.net/arcd0060/) and [original animation](https://www.nicovideo.jp/watch/sm8628149).

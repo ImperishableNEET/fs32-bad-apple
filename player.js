@@ -13,12 +13,15 @@
   const last = directory.byteLength / 4 - 2;
   const title = new TextDecoder().decode(fieldResource('title.txt'));
   const sound = fieldResource('sound.s8');
+  const rightSound = fieldResource('sound-right.s8');
+  const showcase = fieldResource('showcase-video.sdk');
   const timing = fieldResource('timing.bin');
   const timingView = timing && new DataView(timing.buffer, timing.byteOffset, timing.byteLength);
   const fps = timingView ? timingView.getUint32(0, true) : 24;
   const sampleRate = timingView ? timingView.getUint32(4, true) : 16000;
   const guest = fieldResource('guest-video.sdk') && window.parent.fieldStation.cpu;
   let wanted = 0, pending = -1;
+  let decoding = false;
   let current = -1;
   let elapsed = 0;
   let started = 0;
@@ -64,9 +67,40 @@
       wanted = target;
       return;
     }
+    if (showcase) {
+      wanted = target;
+      if (!decoding) decodeShowcase();
+      return;
+    }
     while (current < target) draw(++current);
     fieldIndexedFrame(0, palette, canvas);
     canvas.dataset.frame = current;
+  }
+
+  async function decodeShowcase() {
+    decoding = true;
+    try {
+      while (current !== wanted) {
+        const index = wanted;
+        const start = offsets.getUint32(index * 4, true);
+        const end = offsets.getUint32((index + 1) * 4, true);
+        const compressed = new Blob([data.subarray(start, end)]);
+        const pixels = new Uint8Array(await new Response(
+          compressed.stream().pipeThrough(new DecompressionStream('deflate'))
+        ).arrayBuffer());
+        if (pixels.length !== 768 + 320 * 200) throw Error('Bad indexed video frame');
+        fieldIndexedFrame(pixels.subarray(768), pixels.subarray(0, 768), canvas);
+        current = index;
+        canvas.dataset.frame = index;
+      }
+    } catch (error) {
+      stopAudio();
+      playing = false;
+      button.disabled = true;
+      status.textContent = error.message;
+    } finally {
+      decoding = false;
+    }
   }
 
   function guestPump() {
@@ -114,7 +148,7 @@
     if (current === last) {
       current = -1;
       elapsed = 0;
-      if (!guest)
+      if (!guest && !showcase)
         for (let y = 0; y < 200; y++) fieldIndexedSpan(0, 0, y << 16, 320, 0);
       present(0);
     }
@@ -122,11 +156,13 @@
       if (!context) {
         context = new AudioContext();
         bus = fieldMixBus(context, context.destination, 'field');
-        // Decode cartridge signed PCM through one FS32 sample voice at native rate.
+        // One voice per channel keeps the source stereo balance.
         const unit = new FieldPcmVoices(sampleRate);
         unit.start({pcm: fieldDecodePcm(sound, 's8'), sampleRate}, {pan: -1});
-        buffer = context.createBuffer(1, sound.length, sampleRate);
-        unit.render(buffer.getChannelData(0), new Float32Array(sound.length));
+        if (rightSound?.length) unit.start({pcm: fieldDecodePcm(rightSound, 's8'), sampleRate}, {pan: 1});
+        buffer = context.createBuffer(rightSound?.length ? 2 : 1, sound.length, sampleRate);
+        unit.render(buffer.getChannelData(0),
+          rightSound?.length ? buffer.getChannelData(1) : new Float32Array(sound.length));
       }
       await context.resume();
       if (elapsed < buffer.duration) {

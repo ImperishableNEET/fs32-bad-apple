@@ -2,9 +2,11 @@
 
 Field Station 32 can play the shadow animation in two modes. **1-bit guest mode** runs the frame decoder on the emulated CPU. **Showcase** retains the picture's gray levels and stereo sound for the best playback quality.
 
-![The opening apple shot playing on Field Station 32, with the playback controls visible](screenshots/bad-apple-guest-playback.png)
+| 1-bit guest CPU | Showcase grayscale |
+| --- | --- |
+| ![Opening apple shot in 1-bit mode](screenshots/bad-apple-guest-playback.png) | ![The same frame in Showcase mode](screenshots/bad-apple-showcase-playback.png) |
 
-*The opening apple shot on the FS32 guest CPU. Shadow animation by Anira.*
+*Both captures show frame 291 of the opening apple shot, about 9.7 seconds in. Shadow animation by Anira.*
 
 ## Play or build a cartridge
 

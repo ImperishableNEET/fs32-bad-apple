@@ -31,6 +31,29 @@ python build.py --guest --video 'C:\media\Bad Apple.mp4' --out 'private\FS32 Bad
 python build.py --showcase --grayscale --fps 30 --video 'C:\media\Bad Apple.mp4' --out 'private\FS32 Bad Apple Showcase'
 ```
 
+## Production N32 calibration
+
+The native N32 cartridge plays the original silent 320 × 200 monochrome
+calibration at 24 frames per second. The MIPS I C decoder reads the span
+packets directly from cartridge ROM and writes the N32 video span registers.
+Credits hold for four seconds before playback loops.
+
+Build with Python 3, Zig 0.13.0, and a sibling Field Station 32 checkout
+on the `n32/production-spec` branch. Use `--station` and the verifier's
+`N32_STATION` environment variable to select a different SDK location.
+
+```sh
+python -B build_n32_video.py
+node test_n32_calibration.cjs
+```
+
+Open `n32-local/FS32-Calibration.html` for offline playback, or mount
+`n32-local/FS32-Calibration.n32` in the production station. The verifier
+compares all 49 legacy pictures, the 24 fps cadence, credits and replay.
+It confirms ROM reads and zero host-link calls. Peak use was 40,587 of
+564,480 cycles, with an average of 387 cycles per vblank including holds.
+The music video and the color and audio modes use the original FS32 workflow.
+
 ## Reference input checksum
 
 The guest benchmark used a 480 × 360, 30 fps MP4 of Anira's `sm8628149` shadow animation with audio. The exact input was 22,099,168 bytes.
